@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — IntelliGrade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ range(10000,99999) | random }}">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon"></span>
+                <div>
+                    <h2>IntelliGrade</h2>
+                    <small>Student Portal</small>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('index') }}"> Home</a></li>
+                <li><a href="{{ url_for('student_dashboard') }}" class="active"> My Courses</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">{{ session.user_name[0] | upper }}</div>
+                    <div class="user-details">
+                        <h4>{{ session.user_name }}</h4>
+                        <p>{{ session.user_code }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" style="width:100%;">Log Out</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="page-header">
+                <h1>Welcome, {{ session.user_name }}!</h1>
+                <p>Select a course to view your assessment results and feedback.</p>
+            </div>
+
+            <!-- Courses Grid -->
+            {% if courses %}
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+                {% for c in courses %}
+                <a href="{{ url_for('student_course_details', c_id=c.c_id) }}" class="stat-card blue"
+                    style="text-decoration: none; transition: transform 0.2s; cursor: pointer;">
+                    <div class="stat-icon"></div>
+                    <div class="stat-label" style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.5rem;">
+                        COURSE ID: {{ c.c_id }}</div>
+                    <div class="stat-value" style="font-size: 1.4rem; color: var(--indigo-800);">{{ c.course_name }}
+                    </div>
+                    <div
+                        style="margin-top: 1rem; font-weight: 600; color: var(--blue-600); font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem;">
+                        View Results <span>→</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="panel">
+                <div class="empty-state">
+                    <div class="empty-icon">📂</div>
+                    <h3>No Courses Found</h3>
+                    <p>You are not currently enrolled in any courses with evaluation data.</p>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+
+</html>

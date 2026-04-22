@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliGrade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ range(10000,99999) | random }}">
+</head>
+
+<body>
+    <div class="portal-container">
+        <header class="portal-header">
+            <h1>IntelliGrade: An Automated System for Evaluating Handwritten Answer Booklets</h1>
+            <p>Select your account type to proceed to the dashboard</p>
+        </header>
+
+        <div class="portal-grid">
+            <!-- Student Portal Card -->
+            <div class="portal-card">
+                <div class="card-type"></div>
+                <h2>Student Portal</h2>
+                <div class="btn-group">
+                    <a href="{{ url_for('login', role='student') }}" class="btn btn-primary">Login to Account</a>
+                    <a href="{{ url_for('register', role='student') }}" class="btn btn-outline">Create Student
+                        Profile</a>
+                </div>
+            </div>
+
+            <!-- Teacher Portal Card -->
+            <div class="portal-card">
+                <div class="card-type"></div>
+                <h2>Teacher Portal</h2>
+                <div class="btn-group">
+                    <a href="{{ url_for('login', role='teacher') }}" class="btn btn-primary">Login to Account</a>
+                    <a href="{{ url_for('register', role='teacher') }}" class="btn btn-outline">Create Teacher
+                        Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

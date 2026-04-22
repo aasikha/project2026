@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — IntelliGrade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ range(10000,99999) | random }}">
+    <style>
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo">
+                <span class="logo-icon"></span>
+                <h1>Create Account</h1>
+                <p>Register as a {{ role if role else 'student' }}</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('register') }}" id="registerForm">
+                <!-- Role is passed from home portal selection -->
+                <input type="hidden" name="role" id="role_input" value="{{ role if role else 'student' }}">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user_code" id="user_code_label">
+                        {{ 'Teacher Number (TNO)' if role == 'teacher' else 'Register Number (RRN)' }}
+                    </label>
+                    <input type="text" id="user_code" name="user_code" class="form-control"
+                        placeholder="{{ 'e.g. T001' if role == 'teacher' else 'e.g. 2026CS001' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com"
+                        required>
+                </div>
+
+                {% if role == 'teacher' %}
+                <div class="form-group">
+                    <label>Select All Assigned Courses</label>
+                    <div
+                        style="border: 1px solid var(--border-color, #dae1e7); border-radius: 8px; padding: 10px; max-height: 150px; overflow-y: auto;">
+                        {% for course in courses %}
+                        <div style="margin-bottom: 5px; display: flex; align-items: center;">
+                            <input type="checkbox" id="teacher_course_{{ course.c_id }}" name="teacher_courses"
+                                value="{{ course.c_id }}" style="margin-right: 8px; cursor: pointer;">
+                            <label for="teacher_course_{{ course.c_id }}"
+                                style="margin-bottom: 0; cursor: pointer; font-weight: normal; font-size: 0.9rem;">
+                                {{ course.course_name }} ({{ course.c_id }})
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="form-group">
+                    <label>Select All Enrolled Courses</label>
+                    <div
+                        style="border: 1px solid var(--border-color, #dae1e7); border-radius: 8px; padding: 10px; max-height: 150px; overflow-y: auto;">
+                        {% for course in courses %}
+                        <div style="margin-bottom: 5px; display: flex; align-items: center;">
+                            <input type="checkbox" id="course_{{ course.c_id }}" name="student_courses"
+                                value="{{ course.c_id }}" style="margin-right: 8px; cursor: pointer;">
+                            <label for="course_{{ course.c_id }}"
+                                style="margin-bottom: 0; cursor: pointer; font-weight: normal; font-size: 0.9rem;">
+                                {{ course.course_name }} ({{ course.c_id }})
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                        placeholder="Min. 6 characters" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-control"
+                        placeholder="Re-enter password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="{{ url_for('login', role=role if role else 'student') }}">Sign in
+                    here</a>
+                <br><br>
+                <a href="{{ url_for('index') }}" style="font-size: 0.8rem; color: var(--gray-400);">← Back to Portal
+                    Selection</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

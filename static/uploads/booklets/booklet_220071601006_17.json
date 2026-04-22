@@ -1,0 +1,132 @@
+[
+  {
+    "page_number": 2,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a (i)",
+        "answer_text": "Implementation and mechanism of Remote Procedure Calling (RPC).\nRemote Procedure control is a process That The Communication between client To the Server in Remote Procedure.\nIt has several process to Implement RPC (Remote Procedure Calling) They are,\n1. client sends a message to the client stub in a normal way.\n2. The message from client stub is forwarded towards the local os (which is client os)\n3. from the client os the message transferred into remote os.\n4 After Coming to The server Stub The message is unpacked and forwarded towards"
+      }
+    ]
+  },
+  {
+    "page_number": 3,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a (i)",
+        "answer_text": "The server.\n5. server finish The work from The client and return to The server Stub.\n6. The server stub repack The message from The server\n7. The message forwarded to the client server.\n8. From Server to client stub. The client stub return The message to The client.\nThese all are Their process to Implement RPC (Remote Procedure Calling).\nThis Procedure A client Sending a message to The server and The server Process The message and return The message to The client. Remote Processing is applicable on distributed Remote processing multiple computers can access remote processing if a client work with multiple systems"
+      }
+    ]
+  },
+  {
+    "page_number": 4,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a (i)",
+        "answer_text": "Remote Procedure Calling (RPC) diagram:\nclient Server\nclient stub (message) client stub (message) read (message) write (message)\nunpack (message) pack (message) unpack (message) pack (message)\nreceives (message) sends (message) Receive (message) send (message)\nFrom The above diagram The Remote Procedure Calling of a message from The client to Server and The server process and return The message to client."
+      }
+    ]
+  },
+  {
+    "page_number": 5,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "i",
+        "answer_text": "Various system models of distributed System\nClient-Server model:\nClient-Server model is a Centralized processing client and The system. Client assigning a task to a server by The system. The system request to The server and process The data and return to The client.\n[Diagram]\nclient Server\nIn distributed Computing resource sharing between two system with a server model is a basic type of client-server model"
+      }
+    ]
+  },
+  {
+    "page_number": 6,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "i",
+        "answer_text": "Peer to Peer Network model\nIt is a network model That Communicate each other with a Centralized system which server. In This model data transferred from one system to another system by sending towards server\n[Diagram]\nuser 1 Sends receives user 2\nserver\nreceives Sends\nIn this diagram user sends data to the server the server pass The data to The other user and data received from second user is stored to server and return to native user. it is parallel Computing or parallel Programming process."
+      }
+    ]
+  },
+  {
+    "page_number": 7,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a (ii)",
+        "answer_text": "Design in distributed Computing\nPerformance\nScalability\nfault tolerance\nSecurity\nCompactability\nIntegrity\nCost\nPerformance:\nIn distributed Computing performance issue occurs when multiple user accessing same resource at a same time. it reduce its performance and speed of data Processing\nScalability:\nMoreover distributed Computing is not much more Scalable across system to Integrate various data between"
+      }
+    ]
+  },
+  {
+    "page_number": 8,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a (ii)",
+        "answer_text": "Parallel Systems.\nfault tolerance:\nfault tolerance is Error occured when in data processing between systems. it is not easy to identify where The Problem occurs\nSecurity:\nIn distributed Computing many Security issues are There it leads to data misuse amoung network due to its several networks in model.\nCompactability:\nIt has Compactability issue That not every software supported it only support only by its os supported based software.\nCost:\nIt is most used server model so That The server model is higher"
+      }
+    ]
+  },
+  {
+    "page_number": 9,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a (ii)",
+        "answer_text": "in Cost and not easy to assemble or implement."
+      },
+      {
+        "question_label": "1",
+        "sub_question": "",
+        "answer_text": "Stub.\nStub contains two types which are client based and server based. A stub gateway for both client and server."
+      },
+      {
+        "question_label": "2",
+        "sub_question": "",
+        "answer_text": "Synchronous Communication:\nIt is a real time Communication\nEg: Video Conferencing\n[Diagram]\nsender receiver\nCentralized System"
+      }
+    ]
+  },
+  {
+    "page_number": 10,
+    "answers": [
+      {
+        "question_label": "3",
+        "sub_question": "",
+        "answer_text": "Single-point-of-failure:\nSingle point of failure occurs due to one-to-one Connection, by distributed system parallel Computing will solve the single point of failure in a system."
+      },
+      {
+        "question_label": "4",
+        "sub_question": "",
+        "answer_text": "Centralized System:\nIt is one to One System Communication resource sharing is not possible. If a Centralized system fail The Entire system fails\ndistributed System:\nIt is one to more System Communication resource sharing is possible. if any system fails distributed system remains same."
+      },
+      {
+        "question_label": "5",
+        "sub_question": "",
+        "answer_text": "middleware\nmiddleware is a Centralized system between various system used to store data and retrieve data to user by Command."
+      }
+    ]
+  },
+  {
+    "page_number": 11,
+    "answers": [
+      {
+        "question_label": "8",
+        "sub_question": "a",
+        "answer_text": "factors affecting the interacting processes in a distributed system\nmemory allocation:\nmemory allocation in server is important to store or retrieve data if any problem occurs in memory it may be due to overloading of data in server\nfault tolerance:\nIt also contains fault tolerance it not much more easier to identify The Problem where it occurs in The distributed system.\nSecurity:\ndata is not secure in The distributed system due to overloading, integration or overwriting of data into"
+      }
+    ]
+  },
+  {
+    "page_number": 12,
+    "answers": [
+      {
+        "question_label": "8",
+        "sub_question": "a",
+        "answer_text": "The server.\nPerformance issue:\nPerformance may be less due multiple user using a same data in distributed system which leads to performance issue."
+      }
+    ]
+  }
+]

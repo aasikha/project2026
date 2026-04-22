@@ -1,0 +1,172 @@
+[
+  {
+    "page_number": 2,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a) i)",
+        "answer_text": "Discuss the various system models of Distributed systems:-\n\n=> Distributed systems are nothing but multiple systems coordinate together to accomplish a specific required task. This is known as the Distributed system.\n\n=> There are various system models of Distributed systems. They are,\n\n[Diagram: Various Models of Distributed Systems: Client server model, peer-to-peer model, Multi-tier architecture]\n\n=> These are the three models of the Distributed computing, let us see them in detail.\n\n(i) Client Server Model\n(ii) Peer to peer model\n(iii) Multi-tier architecture"
+      }
+    ]
+  },
+  {
+    "page_number": 3,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a) i)",
+        "answer_text": "(i) Clind - Server Model :-\n\n=> Clind server model is one of the simple model in the Distributed systems.\n\n=> It consists of two components which are clients and server.\n\n=> Here Client request a instruction to the server and server respond to the instructions given by the client. This is known as the clind-server model.\n\nDiagram :-\n[Diagram: Client -> Request -> Server, Server -> Response -> Client]\n\n=> Here client requests and server responds."
+      }
+    ]
+  },
+  {
+    "page_number": 4,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a) i)",
+        "answer_text": "(ii) peer-to-peer Model :-\n\nDiagram:\n[Diagram: Mesh network of Node1/System1, Node2/System2, Node3/System3, Node4/System4, Nodes/system5]\n\n=> In peer-to-peer model each systems are or nodes are connected to each other and it is known as peer-to-peer model.\n\n=> There is no specific server here. Each node acts as both client and the server. Therefore each node is both client and the server.\n\n=> These models are used in small companies / offices etc.. and consist of 12 systems as minimum."
+      }
+    ]
+  },
+  {
+    "page_number": 5,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a) i)",
+        "answer_text": "(iii) Multi tier architecture :-\n\n=> It is also one of the types of simple client server model but in different tier consists of more than 2 tier.\n\n=> Here each nodes are connected to the the server. this is known as Multi-tier architecture.\n\n[Diagram: Server in center connected to 4 clients]\n\n=> This is known as Multi-tier architecture and these are the various system model of Distributed system."
+      },
+      {
+        "question_label": "6",
+        "sub_question": "a) ii)",
+        "answer_text": "Summarize the design issus in Distributed Systems:-\n\n=> Eventhough the Distributed system has lot of advantages, there are also some design issus in the distributed system."
+      }
+    ]
+  },
+  {
+    "page_number": 6,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a) ii)",
+        "answer_text": "issus in the distributed system.\n\n=> let us see about the design issus in distributed system in detail.\n\n=> There are four design issus in the distributed system.\n\n[Diagram: Design issues of Distributed system: Concurrency, failure Handling errors, Security, High cost initial set up.]\n\n(i) Concurrency :-\n\n=> Concurrency is nothing but doing multiple tasks simultaneously or at the same time. This is known as concurrency.\n\n=> During the execution of multiple tasks, there can be errors or traffic jam of the process due to this the execution of the processes can be delayed. This is the issue in concurrency in the Distributed computing."
+      }
+    ]
+  },
+  {
+    "page_number": 7,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a) ii)",
+        "answer_text": "(ii) Failure Handling errors :-\n\n=> If a systems fail to execute a task in the Distributed system, then other system should come forward and handle the error. This is one of features of Distributed system.\n\n=> But we dont know how feasible the failure handling in the distributed systems will be. This is one of the issues in distributed system.\n\n(iii) Security :-\n\n=> Security issus are there in the distributed system since lot of systems are connected together there may be :-\n\n=> leakage of the data OR => loss of the data.\n\n=> These are the security problem in the distributed system."
+      }
+    ]
+  },
+  {
+    "page_number": 8,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "a) ii)",
+        "answer_text": "(iv) Expensive :-\n\n=> The initial set up cost of the Distributed systems are very high are expensive. Therefore the initial set up of the distributed systems aren't cost efficient.\n\n=> These are the design issus in the distributed systems."
+      },
+      {
+        "question_label": "7",
+        "sub_question": "a) i)",
+        "answer_text": "Explain the implementation and mechanism of Remote Procedure Calling (RPC) with the neat diagram :-\n\n=> RPC stands for Remote Procedure Calling (RPC) which is one of the important concepts in the Distributed computing.\n\n=> Let us see about the implementation and mechanism of Remote Procedure calling with a neat diagram"
+      }
+    ]
+  },
+  {
+    "page_number": 9,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a) i)",
+        "answer_text": "=> It is simply like client server model, but call sends the instruction and return responds to the instruction send by call.\n\nDiagram :-\n[Diagram: RPC mechanism with Call, Return, Pack, Unpack, Sender, Receiver for Process A and Process B]\n\nMechanism and the implementation :-"
+      }
+    ]
+  },
+  {
+    "page_number": 10,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a) i)",
+        "answer_text": "=> Here the call gives instructions initially and this is the initial step in the RPC.\n\n=> Then the instructions are sent to the receiver.\n\n=> From the receiver in the left half of the RPC, it goes to the right half of the Remote Procedure Calling (RPC).\n\n=> then the same procedure is followed in the right half of the Remote Procedure calling (RPC).\n\n=> Then the instruction and again packed and sent to the call in the initial step.\n\n=> The it goes to the return and again the instruction are unpacked and sent to the receiver."
+      }
+    ]
+  },
+  {
+    "page_number": 11,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a) i)",
+        "answer_text": "=> from the receiver its goes to the left half of the Remote Procedure Calling (RPC).\n\n=> It follow the same steps just like initially it followed.\n\n=> Finally it reaches to the return element responds to the the message.\n\n=> This is the implementation and mechanism followed in the Remote Processing Calling (RPC).\n\n[Diagram: Client wait for response timeline with calling procedure and response arrows to Server]\n\n.: The implementation and mechanism of Remote Procedure Calling (RPC) has been explained with neat diagram."
+      }
+    ]
+  },
+  {
+    "page_number": 12,
+    "answers": [
+      {
+        "question_label": "4",
+        "sub_question": null,
+        "answer_text": "[Table: Centralized vs Distributed system]\nCentralized:\n=> consist of one centralized system\n=> It has only one system and don't have multiple system.\n=> doesn't support concurrency\n=> eg:- personal computer in house, laptop etc.\nDistributed system:\n=> It doesn't consist of one centralized system.\n=> It has multiple system which are connected via network.\n=> supports concurrency\n=> eg:- Internet etc."
+      },
+      {
+        "question_label": "5",
+        "sub_question": null,
+        "answer_text": "role of middleware :-\n\n=> Middleware is a software in the distributed system.\n\n=> Middleware connects the Distributed application and local operating system in the network. This is role of Middleware."
+      }
+    ]
+  },
+  {
+    "page_number": 13,
+    "answers": [
+      {
+        "question_label": "5",
+        "sub_question": null,
+        "answer_text": "[Diagram: Machine A, B, C with Distributed application, Middleware software, local OS, and network]\nThis is role of Middleware."
+      },
+      {
+        "question_label": "3",
+        "sub_question": null,
+        "answer_text": "How ds help in case of single point failure\n\n=> distributed system supports concurrency if a single system fails, the other system in the distributed system helps in the single point failure, this is how the distributed system helps in case of single point failure."
+      },
+      {
+        "question_label": "1",
+        "sub_question": null,
+        "answer_text": "Stub\n\nstub is nothing but a component in the distributing system. stub is a error happening in the distributed system while getting response."
+      }
+    ]
+  },
+  {
+    "page_number": 14,
+    "answers": [
+      {
+        "question_label": "2",
+        "sub_question": null,
+        "answer_text": "Persistent synchronous communication :-\n\n[Diagram: Client -> Server with message arrow, and a 'Receive' circle]\n\n=> the message doesn't need server to transmit just the client is enough to transmit the message."
+      },
+      {
+        "question_label": "8",
+        "sub_question": "a)",
+        "answer_text": "justify the significant factors affecting the interacting processes in a distributed system.\n\n=> There are several factors affecting the interacting processes in distributed system.\n\nThey are :-\n\n=> concurrency\n=> execution time\n=> Distributed application\n=> Resource sharing etc.."
+      }
+    ]
+  },
+  {
+    "page_number": 15,
+    "answers": [
+      {
+        "question_label": "8",
+        "sub_question": "a)",
+        "answer_text": "since several systems are connected together lot of factors will affect the interacting process in the distributed system.\n\n-) during concurrency multiple tasks execute at the same time due to this traffic jam will happen and the interacting processes will be affected.\n\n=> Execution time also affects the interacting processes between the process since the time of execution must be less, the interacting factor will be affected.\n\n-) Distributed application and resource sharing shares the resources and the systems due to this interacting processes are affected in the distributed system.\n\n=> There are several more factors in the distributed system which affects interacting processes."
+      }
+    ]
+  }
+]

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard — IntelliGrade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ range(10000,99999) | random }}">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">🎓</span>
+                <div>
+                    <h2>IntelliGrade</h2>
+                    <small>Teacher Portal</small>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('index') }}"> Home</a></li>
+                <li><a href="{{ url_for('teacher_dashboard') }}" class="active"> Dashboard</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">{{ session.user_name[0] | upper }}</div>
+                    <div class="user-details">
+                        <h4>{{ session.user_name }}</h4>
+                        <p>{{ session.user_code }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" style="width:100%;">🚪 Log Out</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages" style="margin-bottom:1.5rem;">
+                {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1> Welcome, {{ session.user_name }}!</h1>
+                    <p style="font-weight: 600; color: var(--indigo-600); margin-top: 0.2rem;">Course: {{
+                        teacher_course_name }}</p>
+                </div>
+                <div class="stat-card blue"
+                    style="padding: 0.8rem 1.5rem; display: flex; flex-direction: column; align-items: center; min-width: 120px; margin: 0;">
+                    <span style="font-size: 1.5rem; font-weight: 800; color: var(--indigo-600);">{{ students | length
+                        }}</span>
+                    <span
+                        style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--gray-500);">Total
+                        Students</span>
+                </div>
+            </div>
+
+
+
+            <!-- Students List -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2> All Students</h2>
+                </div>
+                {% if students %}
+                <div class="table-wrapper">
+                    <table style="border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Student</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">RRN</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Exam</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Status</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Marks</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Grade</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set uploaded_exams = exams | selectattr('is_uploaded', 'equalto', true) | list %}
+                            {% set exam_count = uploaded_exams | length %}
+
+                            {% for s in students %}
+                            {% if exam_count > 0 %}
+                            {% set student_uploads = uploaded_booklets.get(s.rrn, []) %}
+                            {% for e in uploaded_exams %}
+                            {% set border_style = "2px solid var(--gray-400)" if loop.last else "1px solid
+                            var(--gray-200)" %}
+                            <tr>
+                                {% if loop.first %}
+                                <td rowspan="{{ exam_count }}"
+                                    style="font-weight:600; color:var(--text-primary); border-bottom: 2px solid var(--gray-400); background-color: rgba(0,0,0,0.01); vertical-align: middle;">
+                                    <div style="display:flex;align-items:center;gap:0.6rem;">
+                                        <div class="user-avatar" style="width:24px;height:24px;font-size:0.6rem;">{{
+                                            s.name[0] | upper }}</div>
+                                        <span style="font-size: 0.85rem;">{{ s.name }}</span>
+                                    </div>
+                                </td>
+                                <td rowspan="{{ exam_count }}"
+                                    style="border-bottom: 2px solid var(--gray-400); background-color: rgba(0,0,0,0.01); vertical-align: middle;">
+                                    <code style="font-size:0.75rem;color:var(--accent-cyan);">{{ s.rrn }}</code>
+                                </td>
+                                {% endif %}
+
+                                <td style="border-bottom: {{ border_style }}; font-size: 0.8rem; font-weight: 600;">
+                                    {{ e.exam_type }}
+                                </td>
+                                <td style="border-bottom: {{ border_style }};">
+                                    {% if e.exam_id in student_uploads %}
+                                    <span class="badge grade-A"
+                                        style="font-size:0.65rem; padding:1px 5px; background-color: #d1fae5; color: #065f46;">UPLOADED</span>
+                                    {% else %}
+                                    <span style="font-size:0.75rem; color:var(--gray-400);">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td
+                                    style="border-bottom: {{ border_style }}; font-weight: 700; color: var(--indigo-600); font-size: 0.85rem;">
+                                    {% if (s.rrn, e.exam_id) in evaluated_results %}
+                                    {% set result = evaluated_results[(s.rrn, e.exam_id)] %}
+                                    {{ "%.1f" | format(result.total_obtained) }} / {{ "%.0f" | format(result.total_max)
+                                    }}
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </td>
+                                <td style="border-bottom: {{ border_style }};">
+                                    {% if (s.rrn, e.exam_id) in evaluated_results %}
+                                    {% set result = evaluated_results[(s.rrn, e.exam_id)] %}
+                                    <span class="badge badge-grade grade-{{ result.grade | replace('+', 'plus') }}"
+                                        style="font-size:0.65rem;">
+                                        {{ result.grade }}
+                                    </span>
+                                    {% else %}
+                                    —
+                                    {% endif %}
+                                </td>
+                                <td style="border-bottom: {{ border_style }};">
+                                    <div style="display:flex; gap:0.4rem; align-items:center;">
+                                        {% if (s.rrn, e.exam_id) in evaluated_results %}
+                                        <a href="{{ url_for('teacher_view_student', rrn=s.rrn) }}" class="btn btn-sm"
+                                            style="padding:2px 8px; font-size:0.7rem; background-color: var(--blue-500); color:white; border:none; border-radius:4px;">View
+                                            Result</a>
+                                        {% elif e.exam_id in student_uploads %}
+                                        <form action="{{ url_for('teacher_evaluate_student') }}" method="post"
+                                            style="margin:0;">
+                                            <input type="hidden" name="rrn" value="{{ s.rrn }}">
+                                            <input type="hidden" name="exam_id" value="{{ e.exam_id }}">
+                                            <button type="submit" class="btn btn-sm"
+                                                style="padding:2px 8px; font-size:0.7rem; background-color: #10b981; color:white; border:none; border-radius:4px; cursor:pointer;">⚙️
+                                                Evaluate</button>
+                                        </form>
+                                        {% else %}
+                                        <form action="{{ url_for('teacher_upload_student_booklet') }}" method="post"
+                                            enctype="multipart/form-data"
+                                            style="margin:0; display:flex; align-items:center; gap:0.4rem;">
+                                            <input type="hidden" name="rrn" value="{{ s.rrn }}">
+                                            <input type="hidden" name="exam_id" value="{{ e.exam_id }}">
+                                            <input type="file" name="booklet_file" accept=".pdf" required
+                                                style="font-size:0.65rem; width:110px;">
+                                            <button type="submit" class="btn btn-primary btn-sm"
+                                                style="padding:2px 6px; font-size:0.65rem;"> Upload</button>
+                                        </form>
+                                        {% endif %}
+
+                                        {% if e.exam_id in student_uploads %}
+                                        <form action="{{ url_for('teacher_delete_student_booklet') }}" method="post"
+                                            style="margin:0;">
+                                            <input type="hidden" name="rrn" value="{{ s.rrn }}">
+                                            <input type="hidden" name="exam_id" value="{{ e.exam_id }}">
+                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                style="padding:2px 8px; font-size:0.7rem; background-color:#ef4444; color:white; border:none; border-radius:4px;"
+                                                onclick="return confirm('Delete this student\'s booklet records?')">
+                                                Delete</button>
+                                        </form>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <!-- Case where no exams are uploaded yet, still show student -->
+                            <tr>
+                                <td
+                                    style="font-weight:600; color:var(--text-primary); border-bottom: 2px solid var(--gray-400); background-color: rgba(0,0,0,0.01); vertical-align: middle;">
+                                    <div style="display:flex;align-items:center;gap:0.6rem;">
+                                        <div class="user-avatar" style="width:24px;height:24px;font-size:0.6rem;">{{
+                                            s.name[0] | upper }}</div>
+                                        <span style="font-size: 0.85rem;">{{ s.name }}</span>
+                                    </div>
+                                </td>
+                                <td
+                                    style="border-bottom: 2px solid var(--gray-400); background-color: rgba(0,0,0,0.01); vertical-align: middle;">
+                                    <code style="font-size:0.75rem;color:var(--accent-cyan);">{{ s.rrn }}</code>
+                                </td>
+                                <td colspan="5"
+                                    style="border-bottom: 2px solid var(--gray-400); text-align: center; color: var(--gray-400); font-style: italic;">
+                                    No Question Papers uploaded yet.
+                                </td>
+                            </tr>
+                            {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">👤</div>
+                    <h3>No Students Registered</h3>
+                    <p>Students will appear here once they register.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Exams -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2> Exams</h2>
+                </div>
+                {% if exams %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Exam Type</th>
+                                <th>Total Marks</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for e in exams %}
+                            <tr>
+                                <td style="font-weight:600;">{{ e.exam_type }}</td>
+                                <td>{{ e.total_marks }}</td>
+                                <td>
+                                    {% if e.is_uploaded %}
+                                    <span class="badge badge-grade grade-A">Uploaded</span>
+                                    {% else %}
+                                    <span class="badge badge-grade grade-C">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                                        {% if e.is_uploaded %}
+                                        <a href="{{ url_for('static', filename=e.file_path) }}" target="_blank"
+                                            class="btn btn-secondary btn-sm" style="margin: 0; padding: 4px 8px;">View
+                                            PDF</a>
+                                        <form action="{{ url_for('teacher_delete_qp') }}" method="post"
+                                            style="margin:0;">
+                                            <input type="hidden" name="exam_id" value="{{ e.exam_id }}">
+                                            <input type="hidden" name="file_path" value="{{ e.file_path }}">
+                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                style="margin:0; padding:4px 8px; background-color: #ef4444; color: white;">Delete</button>
+                                        </form>
+                                        {% else %}
+                                        {% if teacher_course_id %}
+                                        <form action="{{ url_for('teacher_upload_qp') }}" method="post"
+                                            enctype="multipart/form-data"
+                                            style="margin:0; display:flex; align-items:center; gap:0.5rem;">
+                                            <input type="hidden" name="exam_type" value="{{ e.exam_type }}">
+                                            <input type="hidden" name="total_marks" value="{{ e.total_marks }}">
+                                            <input type="hidden" name="c_id" value="{{ teacher_course_id }}">
+                                            <input type="file" name="qp_file" accept=".pdf" required
+                                                style="font-size:0.8rem; width:180px;">
+                                            <button type="submit" class="btn btn-primary btn-sm"
+                                                style="margin:0; padding:4px 8px;">Upload</button>
+                                        </form>
+                                        {% else %}
+                                        <span style="color:var(--text-muted); font-size: 0.8em;">Course needed to
+                                            upload</span>
+                                        {% endif %}
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <h3>No Exams Created</h3>
+                    <p>Exams will appear once a question paper is parsed.</p>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const flashMessages = document.querySelector('.flash-messages');
+            if (flashMessages) {
+                setTimeout(() => {
+                    flashMessages.style.opacity = '0';
+                    flashMessages.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => flashMessages.remove(), 500);
+                }, 3000); // Wait 3 seconds before sliding out
+            }
+        });
+    </script>
+</body>
+
+</html>

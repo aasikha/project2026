@@ -1,0 +1,87 @@
+# 🎓 AI-Powered Exam Digitization & Evaluation System
+
+This system automates the entire lifecycle of an exam: from parsing the question paper and building a knowledge base to digitizing handwritten student booklets and performing hybrid AI-human-style grading.
+
+---
+
+## 🏗️ System Architecture
+
+The following diagram illustrates the flow of data from raw PDF inputs to the final graded results stored in the database.
+
+```mermaid
+graph TD
+    subgraph "Phase 1: Preparation"
+        A[Question Paper PDF] --> B[Smart QP Parser]
+        B --> C[(PostgreSQL: Questions Table)]
+        D[Course Materials/PPTs] --> E[Knowledge Inducer]
+        E --> F[Knowledge Base: JSON]
+        C & F --> G[Answer Key Generator]
+        G --> C
+    end
+
+    subgraph "Phase 2: Digitization"
+        H[Student Answer PDF] --> I[Parallel PDF-to-Image]
+        I --> J[Gemini 2.0 OCR]
+        J --> K[Digitized Answers: JSON]
+        K --> L[Smart Storage Ingester]
+        L --> M[(PostgreSQL: Answers Table)]
+    end
+
+    subgraph "Phase 3: Evaluation"
+        M & C --> N[Hybrid AI Evaluator]
+        N --> O[Semantic Matching]
+        N --> P[Keyword Coverage]
+        N --> Q[Technical Accuracy Check]
+        Q --> R[(PostgreSQL: Results Table)]
+    end
+
+    style B fill:#f9f,stroke:#333,stroke-width:2px
+    style J fill:#bbf,stroke:#333,stroke-width:2px
+    style N fill:#bfb,stroke:#333,stroke-width:2px
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Backend** | Python (Flask) | Core application logic and web server. |
+| **Database** | PostgreSQL | Persistent storage for users, courses, questions, answers, and grades. |
+| **LLM (Digitization)** | Google Gemini 2.0 Flash | Used for high-resolution handwriting OCR and structure extraction. |
+| **LLM (Evaluation)** | Groq (Llama 3.3 70B) | High-speed semantic analysis and "Professor-level" grading. |
+| **Embeddings** | SBERT (Sentence-Transformers) | Local vector calculation for semantic similarity (Cosine Sim). |
+| **PDF Processing** | PyMuPDF (fitz) | Splitting and converting PDF pages into high-res images for OCR. |
+| **UI** | HTML5 / CSS3 / Jinja2 | Clean, responsive Teacher and Admin dashboards. |
+
+---
+
+## 🔄 Detailed Workflow
+
+### **Step 1: Exam Initialization**
+*   The admin uploads a **Question Paper PDF**.
+*   **[parse_qp.py](file:///c:/Users/admin/Desktop/REVIEW%203/parse_qp.py)** uses Gemini to identify questions, marks, and types (Math/Theory/Visual).
+*   **[inducer.py](file:///c:/Users/admin/Desktop/REVIEW%203/inducer.py)** scans course documents to build a **Master Knowledge Base** ([knowledge.json](file:///c:/Users/admin/Desktop/REVIEW%203/knowledge.json)).
+*   **[anskey_gen.py](file:///c:/Users/admin/Desktop/REVIEW%203/anskey_gen.py)** uses the Knowledge Base and Groq to generate a "Perfect Reference Answer" for every question.
+
+### **Step 2: Student Booklet Digitization**
+*   The teacher uploads the **Student's Handwritten Booklet**.
+*   **[digitize_answers.py](file:///c:/Users/admin/Desktop/REVIEW%203/digitize_answers.py)** splits the PDF into images. It uses parallel workers to send pages to Gemini 2.0.
+*   The system extracts text and matches it to the Question Paper labels (e.g., "Part-A Q1").
+*   **[store_answers.py](file:///c:/Users/admin/Desktop/REVIEW%203/store_answers.py)** stitches multi-page answers together and saves them to the database.
+
+### **Step 3: Hybrid Evaluation**
+*   The teacher clicks **Evaluate**.
+*   **[evaluator.py](file:///c:/Users/admin/Desktop/REVIEW%203/evaluator.py)** performs a multi-dimensional check:
+    1.  **Semantic Match:** Scored against the ideal answer using SBERT embeddings.
+    2.  **Keyword Coverage:** Counts how many technical terms from the knowledge base are found in the student's text.
+    3.  **Technical Accuracy:** A "Professor" LLM (Groq) checks if the answer is fundamentally correct (e.g., no "stub is an error" hallucinations).
+*   **Final Marks:** A weighted average is calculated, and the system assigns a Grade (O, A+, B, etc.) and specific technical feedback.
+
+---
+
+## 🚀 Key Innovation: "Teacher-Style" Grading
+Unlike generic AI graders, our system is tuned for technical rigor:
+*   **Flat Zero Policy:** Fundamentally wrong technical definitions get 0 marks instantly.
+*   **Accuracy over Buzzwords:** It ignores "fluff" and focuses purely on technical conceptual overlap.
+*   **Multi-Model Strategy:** Gemini for "Eyes" (Handwriting) and Groq for "Brain" (Grading).

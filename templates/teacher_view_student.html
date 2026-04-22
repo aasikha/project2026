@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Detail — IntelliGrade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ range(10000,99999) | random }}">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">🎓</span>
+                <div>
+                    <h2>IntelliGrade</h2>
+                    <small>Teacher Portal</small>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('index') }}"> Home</a></li>
+                <li><a href="{{ url_for('teacher_dashboard') }}"> Dashboard</a></li>
+                <li><a class="active"> Student Detail</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">{{ session.user_name[0] | upper }}</div>
+                    <div class="user-details">
+                        <h4>{{ session.user_name }}</h4>
+                        <p>{{ session.user_code }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" style="width:100%;">🚪 Log Out</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <div class="page-header">
+                <p style="margin-bottom:0.5rem;"><a href="{{ url_for('teacher_dashboard') }}"
+                        style="font-size:0.85rem;">← Back to Dashboard</a></p>
+                <h1>{{ student.name }}</h1>
+                <p>RRN: <code style="color:var(--accent-cyan);">{{ student.rrn }}</code> · Email: {{ student.email or
+                    'Not provided' }}</p>
+            </div>
+
+            <!-- Results Summary -->
+            {% if results %}
+            <div class="stats-grid">
+                {% for r in results %}
+                <div class="stat-card green">
+                    <div class="stat-icon">📘</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;">{{ r.course_name }} — {{
+                        r.exam_type }}</div>
+                    <div class="stat-value">{{ "%.1f" | format(r.percentage) }}%</div>
+                    <div class="stat-label">
+                        {{ "%.1f" | format(r.total_obtained) }} / {{ "%.0f" | format(r.total_max) }} marks
+                    </div>
+                    <div style="margin-top:0.75rem;">
+                        {% set grade_class = r.grade | replace('+', 'plus') %}
+                        <span class="badge badge-grade grade-{{ grade_class }}">Grade: {{ r.grade }}</span>
+                    </div>
+                    <div style="margin-top:0.75rem;">
+                        <div class="progress-bar-wrap">
+                            {% if r.percentage >= 70 %}
+                            <div class="progress-bar-fill high" style="width:{{ r.percentage }}%;"></div>
+                            {% elif r.percentage >= 40 %}
+                            <div class="progress-bar-fill mid" style="width:{{ r.percentage }}%;"></div>
+                            {% else %}
+                            <div class="progress-bar-fill low" style="width:{{ r.percentage }}%;"></div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="panel">
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <h3>No Results Available</h3>
+                    <p>This student has not been evaluated yet.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Detailed Answers -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>📝 Answer Breakdown</h2>
+                </div>
+                {% if answers %}
+                {% for a in answers %}
+                <div class="answer-card">
+                    <div class="answer-card-header">
+                        <h3>
+                            Q{{ a.q_no }}
+                            {% if a.q_type %}
+                            {% if a.q_type == 'Concept' %}
+                            <span class="badge badge-type type-concept">Concept</span>
+                            {% elif a.q_type == 'Math' %}
+                            <span class="badge badge-type type-math">Math</span>
+                            {% elif a.q_type == 'Visual_Data' %}
+                            <span class="badge badge-type type-visual">Visual</span>
+                            {% else %}
+                            <span class="badge badge-type type-theory">Theory</span>
+                            {% endif %}
+                            {% endif %}
+                        </h3>
+                        <div class="answer-card-marks">
+                            {% if a.marks_obtained is not none %}
+                            {% if a.raw_marks is not none and a.raw_marks != a.marks_obtained %}
+                            <span style="font-size:0.85rem;color:var(--text-muted);margin-right:0.4rem;">{{ "%.2f" |
+                                format(a.raw_marks) }} ≈</span>
+                            {% endif %}
+                            <span style="color:var(--accent-green);font-weight:700;">{{ "%.1f" |
+                                format(a.marks_obtained) }}</span>
+                            <span style="color:var(--text-muted);font-weight:400;"> / {{ a.max_marks }}</span>
+                            {% else %}
+                            <span style="color:var(--text-muted);">Pending</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if a.question %}
+                    <div class="answer-card-question">
+                        <strong>Question:</strong> {{ a.question }}
+                    </div>
+                    {% endif %}
+
+                    {% if a.answer %}
+                    <div class="answer-card-text">
+                        <strong>Student's Answer:</strong> {{ a.answer[:600] }}{% if a.answer|length > 600 %}...{% endif
+                        %}
+                    </div>
+                    {% endif %}
+
+                    {% if a.feedback %}
+                    <div class="answer-card-feedback">
+                        💬 {{ a.feedback }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Answers Found</h3>
+                    <p>This student's answers have not been processed yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+[
+  {
+    "page_number": 2,
+    "answers": [
+      {
+        "question_label": "1",
+        "sub_question": null,
+        "answer_text": "Various System Model.\nThere are three types of model in distributed System they are,\n* Client - Server Model\n* peer to peer Model\n* Multi - tier Model.\n\n1. Client - Server Model :\nThis model consists of two values\ni) client -> Is one who start / initialise the process by sending request message from client to Server. Sends request\n[Diagram: Client -> Sends/request -> Server, Server -> recieved/Ack -> Client, Sends response]\nBy Client Send request and Server respond to those request.\n-> when server doesn't have response for those request then It will be move request to Server 2."
+      }
+    ]
+  },
+  {
+    "page_number": 3,
+    "answers": [
+      {
+        "question_label": "1",
+        "sub_question": null,
+        "answer_text": "In such case Server also acts as client.\n[Diagram: Client -> request for msg -> Server 1, Server 1 -> respond the msg -> Client, Server 1 -> request for data -> Server 2, Server 2 -> respond the data -> Server 1]\n(Eg) Google Search:\n[Diagram: Client (WWW.Amazon.in) -> Request for homepage -> Server (DNS - Domain Name System), Server -> Return to homepage -> Client, Client -> Request for IP Address -> DNS, DNS -> respond -> Client]\nDNS: (Domain Name System):\n* DNS is like a telephone book consists of multiple number. like that DNS Store multiple ip address when requested ip address value is respond and then server return Homepage."
+      }
+    ]
+  },
+  {
+    "page_number": 4,
+    "answers": [
+      {
+        "question_label": "2",
+        "sub_question": null,
+        "answer_text": "Peer to Peer Model:\n[Diagram: A, B, C, D connected in a mesh]\n* peer to peer Model is a type of System model of distributed system.\n* In peer-to-peer each node is connected to other node in the model.\n* It has a maximum limit of 12 nodes.\n* Due to the connection link and path they are easily sharing their resource."
+      },
+      {
+        "question_label": "3",
+        "sub_question": null,
+        "answer_text": "Multi - tier Architecture:\nIt consists of three layers they are,\n* Presentation layer / UI layer\n* Business Access logic / Application layer.\n* Database layers."
+      }
+    ]
+  },
+  {
+    "page_number": 5,
+    "answers": [
+      {
+        "question_label": "3",
+        "sub_question": null,
+        "answer_text": "[Diagram: Presentation layer <-> Application layer <-> Database layer]\n1. Presentation layer:\n* It is a layer that translate / Transfer the client data to the Application layer.\n* Also used to user friendly result output to the client after all process.\n2. Application layer:\n* This layer recieve the translated input from presentation layer and output the request of data from Database layer.\n* This layer is important because it manage (or) doing the operation by using database layer.\n* And passes the output to Presentation layer."
+      }
+    ]
+  },
+  {
+    "page_number": 6,
+    "answers": [
+      {
+        "question_label": "3",
+        "sub_question": null,
+        "answer_text": "Database layer:\n* It is a top-down level consists of data.\n* Requesting the data From Application layer are encode (Query) then database respond according to those Query."
+      },
+      {
+        "question_label": "6",
+        "sub_question": "ii",
+        "answer_text": "Design Issues In Distributed System.\nDistributed system is a type of system which connect multiple number of computer in one cluster and doing multi-tasking at a same time, There are so many advantage in distributed system, like That some of disadvantage of distributed system are;\n=> Design Issues In Distributed System:\n* Failure handling\n* Concurrency\n* Security\n* High Infras-truce cost to build."
+      }
+    ]
+  },
+  {
+    "page_number": 7,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "ii",
+        "answer_text": "1. Failure Handling:\n* In distributed system there are multiple computer, processor, memory are connected.\n* due to this large network when the fault occur or machine repair (or) corrupted. It is hard to find the fault (or) corrupted machine in those large network.\n* Trouble shooting is one of the main design issue in distributed system.\n* Distributed system have fault tolerance but change and substituting another node to corrupted node is just complicated.\n2. Concurrency:\n* We know that concurrency is one of main advantage in distributed system.\n* It is also a dis-advantage because when multiple processor (or) node concurrently process at a same time."
+      }
+    ]
+  },
+  {
+    "page_number": 8,
+    "answers": [
+      {
+        "question_label": "6",
+        "sub_question": "ii",
+        "answer_text": "* Concurrent processor which needs to access a same value / data in shared memory needs to writing for some time.\n* Multiple processor cannot access the same data at a same time concurrently.\n* Thus it is a design issues in distributed system.\nSecurity:\n* Due to enormous connection link and computer data can be easily modified (or) change.\n* Unauthorised user can access the data.\nHigh cost of infrastructure:\n* To build a distributed system it requires a large number of hardware to establish.\n* Thus these are more cost effective comparing to centralised system."
+      }
+    ]
+  },
+  {
+    "page_number": 9,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a (i)",
+        "answer_text": "* where client-stub unpack those message and return the message and followed by function call, and start their execution.\n[Diagram: Client vs Server. Client: Return call execution, client stub (unpack, Pack), RPC Runtime (Recieved, Sent). Server: Return call, Server stub (unpack, Pack), RPC Runtime (Recieved, Sent). Arrows showing request/respond flow]\n(request) client -> Server\nServer -> client (respond).\nii) Disadvantage:\nDue to synchronous waiting time is more when server is not active."
+      }
+    ]
+  },
+  {
+    "page_number": 10,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a (i)",
+        "answer_text": "To overcome this, Asynchronous communication is used. By this\n[Diagram: Client vs Server. Client: Remote procedure call, Respond execution. Server: waiting for request, waiting for next request. Arrows showing Request and ACK]\nAdvantages:\n(i) Due to Asynchronous distributed system No waiting time.\n(ii) High Speed execution.\n(iii) latency are reduced using Asynchronous."
+      }
+    ]
+  },
+  {
+    "page_number": 11,
+    "answers": [
+      {
+        "question_label": "1",
+        "sub_question": null,
+        "answer_text": "Stub:\nStub is a place in both client and server used to pack the parameter (Marshalling) and also used to unmarshalling the parameters in remote procedure call.\n(i) client - Stub\n(ii) server - Stub."
+      },
+      {
+        "question_label": "2",
+        "sub_question": null,
+        "answer_text": "[Diagram: Persistent Synchronous Communication].\n(Persistent Synchronous Communication)."
+      },
+      {
+        "question_label": "3",
+        "sub_question": null,
+        "answer_text": "In case single point failure in distributed system there are multiple system / node available If any one is damage (or) corrupted they change accordingly to nearest node."
+      },
+      {
+        "question_label": "4",
+        "sub_question": null,
+        "answer_text": "Centralised vs distributed\n[Table: Centralised vs distributed]\nCentralised:\n* centralised system consists of one centralized database.\n* When it is affected all of them is corrupted and we cannot use it.\n* cost effective.\n* single.\nDistributed:\n* Distributed system consists of multiple database at a single cluster."
+      }
+    ]
+  },
+  {
+    "page_number": 12,
+    "answers": [
+      {
+        "question_label": "4",
+        "sub_question": null,
+        "answer_text": "* When corrupted other nodes can take charges and perform task.\n* High cost."
+      },
+      {
+        "question_label": "5",
+        "sub_question": null,
+        "answer_text": "Middleware:\n* Middleware is presented below the Application layer and above the Transportation layer.\n* It role to coordinate and communicate within the distributed system."
+      },
+      {
+        "question_label": "8",
+        "sub_question": "a",
+        "answer_text": "Significant factors Affecting the interacting process in a distributed system:\n* Distributed system is system consists of multiple computer in a single cluster.\n* By dividing the task and various nodes perform multitasking at a same time.\n* Due to this factor some of the factor affecting the interacting process in distributed system, they are,\n1. Security:\n* Due to large network unauthorised user (or) person can be easily modifying the"
+      }
+    ]
+  },
+  {
+    "page_number": 13,
+    "answers": [
+      {
+        "question_label": "8",
+        "sub_question": "a",
+        "answer_text": "data and change the data and extracting the information.\nAnother factor is handling failure, wherever the nodes in cluster are affected then data loss occur in it. To overcome this, Troubleshooting is important.\nTroubleshooting is used to find the corrupted node in large distributed system. It is a big task to Trouble shoot the error / node corrupted once we found to overcome this nearby node are assigned to do homework and also their task to.\n* One of Interacting processes in a distributed system is Concurrency.\n* Because concurrency is one of the advantage in distributed computing, and also disadvantage due to concurrent processor needs to access a same time of data in a shared memory.\n* When multiple processor access the shared memory it is hard to access the value. Duo to this they are not concurrently process when other process wait for shared resources.\n* Due to Resource sharing is also one of the important factor is affected due to this.\nThis are factor affecting distributed system."
+      }
+    ]
+  }
+]

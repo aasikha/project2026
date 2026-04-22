@@ -1,0 +1,72 @@
+[
+  {
+    "page_number": 3,
+    "answers": [
+      {
+        "question_label": "1",
+        "sub_question": null,
+        "answer_text": "Part-A\n1) Client server model\n[Diagram: Client -> Request -> Server, Server -> Response -> Client]\nThe client giving Request to the Server to and the Server is response to the client.\n[Diagram: Machine A, Machine B, Machine C. Distributed Computing, Middle ware service, local os, Local os, local os]"
+      }
+    ]
+  },
+  {
+    "page_number": 4,
+    "answers": [
+      {
+        "question_label": "3",
+        "sub_question": null,
+        "answer_text": "3) Distributed system will be distributed the work equally to the other members so the work process will be completed soon. Thus the care of single - point - of - failure."
+      }
+    ]
+  },
+  {
+    "page_number": 5,
+    "answers": [
+      {
+        "question_label": "8",
+        "sub_question": "b",
+        "answer_text": "Part-C\n8. b) Distributed architecture for online shopping:\nFor online shopping the Distributed computing is highly noted. In this first the coustomer selected the product and it will avalieble of stock then the coustomer buying the product which will the Request goes to the seller and he accept the request and sending the product to the coustomer.\nAfter sending the product the tracking of the product is upidated after recive the product they may give an acknowledgement the getting information will be necessary and the produced recived they give an rating for that product It may important for the seller.\nIn this buying details the important thing is to commucate the step by step process will be update. its very much important to the shopping platform. by this method it gives high result because of this the work will be distributed as equal to the step process."
+      }
+    ]
+  },
+  {
+    "page_number": 6,
+    "answers": [
+      {
+        "question_label": "8",
+        "sub_question": "b",
+        "answer_text": "[Diagram: Customer, Product, Seller, Sending the Product, Tracking, Rating of Product]\nstep: 1 Avalabity of product check (Information transfer to buyer)\nstep: 2 Size check by seller (Available)\nstep: 3 Sending of product (order deleveried information to buyer)\nstep: 4 tracking (the date precided correctly)\nstep: 5 giving acknowledgement to seller\nstep: 6 the rating of product."
+      }
+    ]
+  },
+  {
+    "page_number": 7,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a i",
+        "answer_text": "Part-B\n7) a) i) RPC (Remote procedure calling)\n[Diagram: Client, Server. Call Remote Procedure, Request initiated waiting for Response, Response, waiting for next Request]\nthe client giving a call and it means to Request and waiting for Response the seller also giving the Response to the client It mean the call procedure is inicialed and successfully done."
+      }
+    ]
+  },
+  {
+    "page_number": 8,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a i",
+        "answer_text": "[Diagram: Client, Server. Remote call, Call return, Call send, Call send, Unpack pack, unpack pack, Reciv send, Marshall, Recived call, call request, Call recived.]\nthe client giving information about what product would he like to buy. after receiving the information the client gives call request to the server and collect the information. this process of method denote the Remote. the step by step process will be iniciated to buy the product the seller gives further information about the product."
+      }
+    ]
+  },
+  {
+    "page_number": 9,
+    "answers": [
+      {
+        "question_label": "7",
+        "sub_question": "a i",
+        "answer_text": "the unpack product will be packed and disposed to the client. this process is known as given to iniciated the product. the last thing receiving the correct conclusion."
+      }
+    ]
+  }
+]

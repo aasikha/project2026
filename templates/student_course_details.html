@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ course.course_name }} — IntelliGrade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ range(10000,99999) | random }}">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon"></span>
+                <div>
+                    <h2>IntelliGrade</h2>
+                    <small>Student Portal</small>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('index') }}"> Home</a></li>
+                <li><a href="{{ url_for('student_dashboard') }}"> My Courses</a></li>
+                <li><a href="#" class="active"> {{ course.course_name }}</a></li>
+            </ul>
+            <div class="sidebar-user">
+                <div class="user-info">
+                    <div class="user-avatar">{{ session.user_name[0] | upper }}</div>
+                    <div class="user-details">
+                        <h4>{{ session.user_name }}</h4>
+                        <p>{{ session.user_code }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" style="width:100%;">Log Out</a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <a href="{{ url_for('student_dashboard') }}"
+                        style="text-decoration:none; font-size:0.85rem; color:var(--gray-500); font-weight:600;">← Back
+                        to Courses</a>
+                    <h1 style="margin-top:0.5rem;">{{ course.course_name }}</h1>
+                    <p style="font-weight: 600; color: var(--indigo-600);">Course Teacher: {{ course.teacher_name if
+                        course.teacher_name else 'Not Assigned' }}</p>
+                </div>
+            </div>
+
+            <!-- Exams Table -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2> Exam Results</h2>
+                </div>
+                {% if results %}
+                <div class="table-wrapper">
+                    <table style="border-collapse: collapse; width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Exam Type</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Marks Obtained</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Grade</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Percentage</th>
+                                <th style="border-bottom: 2px solid var(--gray-400);">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in results %}
+                            <tr>
+                                <td
+                                    style="font-weight:600; color:var(--text-primary); border-bottom: 1px solid var(--gray-200);">
+                                    {{ r.exam_type }}
+                                </td>
+                                <td
+                                    style="border-bottom: 1px solid var(--gray-200); font-weight: 700; color: var(--indigo-600);">
+                                    {{ "%.1f" | format(r.total_obtained) }} / {{ "%.0f" | format(r.total_max) }}
+                                </td>
+                                <td style="border-bottom: 1px solid var(--gray-200);">
+                                    <span class="badge badge-grade grade-{{ r.grade | replace('+', 'plus') }}">
+                                        {{ r.grade }}
+                                    </span>
+                                </td>
+                                <td style="border-bottom: 1px solid var(--gray-200);">
+                                    <div style="display:flex; align-items:center; gap:0.6rem;">
+                                        <span style="font-size:0.85rem; font-weight:600;">{{ "%.1f" |
+                                            format(r.percentage) }}%</span>
+                                        <div class="progress-bar-wrap" style="width:80px; height:6px;">
+                                            <div class="progress-bar-fill {% if r.percentage >= 70 %}high{% elif r.percentage >= 40 %}mid{% else %}low{% endif %}"
+                                                style="width:{{ r.percentage }}%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="border-bottom: 1px solid var(--gray-200);">
+                                    <a href="{{ url_for('student_view_result', c_id=c_id, exam_id=r.exam_id) }}"
+                                        class="btn btn-primary btn-sm"
+                                        style="padding: 4px 12px; font-size: 0.8rem;">View Detailed Feedback</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <h3>No Results Found</h3>
+                    <p>Results for this course haven't been published yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

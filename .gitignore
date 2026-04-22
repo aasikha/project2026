@@ -1,0 +1,20 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# SQLite databases (if they get created)
+*.db
+*.sqlite3
+
+# Specific files if needed
+# (Assuming knowledge_source is a PDF, if the user wants it tracked we'll leave it, otherwise we could ignore it, but let's keep it default)
